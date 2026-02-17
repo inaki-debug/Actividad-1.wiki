@@ -34,30 +34,12 @@ Jv23= functionalDerivative(PO(2,1,GDL), th3);`
 Jv32= functionalDerivative(PO(3,1,GDL), th2);
 Jv33= functionalDerivative(PO(3,1,GDL), th3);`
 
-Y también de forma analítica:
+Y también de forma analítica utilizando producto cruz dentro de un bucle `for`. 
 
-`Jv_a(:,GDL)=PO(:,:,GDL);
-Jw_a(:,GDL)=PO(:,:,GDL);
+Por último, el código calcula los vectores de velocidad cartesiana del extremo del robot con multiplicación matricial. 
 
-for k= 1:GDL
-    if RP(k)==0 %Casos: articulación rotacional
-       %Para las juntas de revolución
-        try
-            Jv_a(:,k)= cross(RO(:,3,k-1), PO(:,:,GDL)-PO(:,:,k-1));
-            Jw_a(:,k)= RO(:,3,k-1);
-        catch
-            Jv_a(:,k)= cross([0,0,1], PO(:,:,GDL));
-            Jw_a(:,k)=[0,0,1];
-        end
-        
-        %Para las juntas prismáticas
-     elseif RP(k)==1 %Casos: articulación prismática
-%         
-        try
-            Jv_a(:,k)= RO(:,3,k-1);
-        catch
-            Jv_a(:,k)=[0,0,1];
-        end
-            Jw_a(:,k)=[0,0,0];
-     end
- end    `
+Velocidad Lineal:
+`V=simplify (Jv_a*Qp');`
+
+Velocidad angular:
+`W=simplify (Jw_a*Qp');`
