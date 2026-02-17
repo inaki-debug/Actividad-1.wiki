@@ -20,6 +20,6 @@ El Jacobiano Angular se puede observar que las tres articulaciones rotan alreded
 Por último se obtuvieron los vectores de velocidad lineal y angular
 <img width="803" height="490" alt="imagen" src="https://github.com/user-attachments/assets/726a74fe-4675-4ba1-8b59-b50934089894" />
 <img width="468" height="194" alt="imagen" src="https://github.com/user-attachments/assets/ceaa9157-cf3b-4962-b4e7-e762201a26f7" />
-
+Estos resultados muestran como la velocidad a la que rota es la suma algebraica de las velocidades de los tres motores, ya que todos giran en el mismo plano. 
 
 
